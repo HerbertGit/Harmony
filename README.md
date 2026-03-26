@@ -1,36 +1,38 @@
----
-title: WebSocket Chat
-keywords: [websocket, chat, chatroom, contrib]
-description: Real-time chat application using WebSockets.
----
-
-# WebSocket Chat Example
-
-[![Github](https://img.shields.io/static/v1?label=&message=Github&color=2ea44f&style=for-the-badge&logo=github)](https://github.com/gofiber/recipes/tree/master/websocket-chat) [![StackBlitz](https://img.shields.io/static/v1?label=&message=StackBlitz&color=2ea44f&style=for-the-badge&logo=StackBlitz)](https://stackblitz.com/github/gofiber/recipes/tree/master/websocket-chat)
-
-This example demonstrates a simple chat application using Go Fiber and WebSockets.
+# Harmony Server
 
 ## Description
 
-This project provides a basic setup for a WebSocket-based chat application using Go Fiber. It includes the necessary configuration and code to run a real-time chat server.
+Harmony is a fast, flexible WebSocket message broker designed to work with existing infrastructure.
+
+Key characteristics:
+
+- **Fast** - sub-1ms response time for WebSocket messages
+- **Flexible** - no predefined data structure; messages are defined using "Contracts" based on JSON Schema
+- **No storage** - Harmony doesn't store messages by default, so your main server retains full control over all data
+- **Verification based on JWT** - Harmony authorizes users using a JWT token signed with an asymmetric key generated through the `/keys` endpoint. It doesn't depend on any specific authorization method in your main server
+
 
 ## Requirements
 
 - [Go](https://golang.org/dl/) 1.18 or higher
-- [Git](https://git-scm.com/downloads)
+
+For running playground example in `./examples/playground` 
+
+- [Node]
+- [Vite+](https://vite.dev/guide/)
 
 ## Project Structure
 
 - `main.go`: The main application entry point.
-- `home.html`: The HTML file for the chat client.
-- `go.mod`: The Go module file.
+- `./internal/api`: Handler for all REST endpoint and WebSocket, each group has it's own file `<GROUP>.go`
+- `./internal/data`: Main logic of Harmony server
 
 ## Setup
 
 1. Clone the repository:
     ```bash
-    git clone https://github.com/gofiber/recipes.git
-    cd recipes/websocket-chat
+    git clone https://github.com/HerbertGit/Harmony
+    cd Harmony
     ```
 
 2. Install the dependencies:
@@ -40,34 +42,34 @@ This project provides a basic setup for a WebSocket-based chat application using
 
 3. Run the application:
     ```bash
-    go run main.go
+    go run .
     ```
 
 The application should now be running on `http://localhost:8080`.
+During startup Harmony generates pair of first private key and keyId used for signing JWT tokens.
 
-## WebSocket Endpoints
 
-- **GET /ws**: WebSocket endpoint for the chat application.
+## Example usage
 
-## Example Usage
+For basic usage you can checkout basic React app in `./examples/playground`
 
-1. Open your browser and navigate to `http://localhost:8080`.
-2. Enter a message in the input field and click "Send".
-3. The message should appear in the chat log.
+1. Go to example folder and install depedencies
 
-## Code Overview
+```bash
+cd ./examples/playground
+vp i
+```
 
-### `main.go`
+2. Run dev server
+```bash
+vp dev
+```
+There should a server running in at `http://localhsot:5173`
+Paste private key and keyId displayed in console during server startup and any username.
 
-The main Go file sets up the Fiber application, handles WebSocket connections, and manages the chat hub.
-
-### `home.html`
-
-The HTML file provides a simple user interface for the chat application, including a message log and input field.
-
-## Conclusion
-
-This example provides a basic setup for a WebSocket-based chat application using Go Fiber. It can be extended and customized further to fit the needs of more complex applications.
+This example create chat room after sign in with all users registered before. This means you can open two browser tabs,
+sign in with two diffrent usernames and start sending messages between them. After signing in the second browser, make sure to click 
+"Reload" in the first one to see chat room created in other one.
 
 ## References
 
