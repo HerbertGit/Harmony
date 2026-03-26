@@ -1,0 +1,5 @@
+[ ] refactor handlers to separate structs
+[ ] create main config struct for sharing services
+[ ] add some kind of db
+[ ] proof based permissions checks for managing containers
+[ ] contracts for event schema validation using json schema
